@@ -1,1 +1,35 @@
-Welcome to the polyv-android-livescenes-sdk-demo wiki!
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [1 云课堂场景](#1-%E4%BA%91%E8%AF%BE%E5%A0%82%E5%9C%BA%E6%99%AF)
+- [2 直播带货场景](#2-%E7%9B%B4%E6%92%AD%E5%B8%A6%E8%B4%A7%E5%9C%BA%E6%99%AF)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
+
+
+
+直播多场景项目支持的场景有：
+
+云课堂场景
+
+直播带货场景
+
+
+
+### 1 云课堂场景
+
+云课堂是一款云课堂教学的 SDK 示例演示项目，用户可以高度定制化以及二次开发。项目的特色是包含了视频教学直播、ppt 在线演示同步播放以及教学连麦功能、同时还集成了在线聊天以及直播回放的功能，非常适合直播视频教学的应用场景。
+
+通过本项目，开发者可以详细地了解到如何使用云课堂 SDK 的播放器、如何对播放器功能进行扩展、如何创建播放器皮肤、如何使用聊天、连麦、互动等功能。开发者下载或 clone 本项目后，经过简单的配置就可运行。
+
+### 2 直播带货场景
+
+直播带货是一款直播带货的SDK示例演示项目，用户可以高度定制化以及二次开发。项目特色是包含了直播带货视频直播、在线聊天、打赏、商品等功能，非常适合直播带货的应用场景。
+
+通过本项目，开发者可以详细地了解到如何使用直播带货SDK的播放器、如何对播放器功能进行扩展、如何创建播放器皮肤、如何使用聊天、打赏、商品等功能。开发者下载或者clone本项目后，经过简单配置就可运行。
+
+
+
