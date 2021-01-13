@@ -99,6 +99,11 @@ public interface IPLVLinkMicContract {
         void onUsersLeave(List<String> uids);
 
         /**
+         * 回调我当前不在连麦列表
+         */
+        void onNotInLinkMicList();
+
+        /**
          * 响应用户开关视频
          *
          * @param uid  用户id
@@ -125,6 +130,62 @@ public interface IPLVLinkMicContract {
          * 响应远端用户麦克风音量变化
          */
         void onRemoteUserVolumeChanged(List<PLVLinkMicItemDataBean> linkMicList);
+
+        /**
+         * 切换第一画面
+         *
+         * @param linkMicId 新的第一画面的连麦Id
+         */
+        void onSwitchFirstScreen(String linkMicId);
+
+        /**
+         * 设置第一画面的连麦ID
+         *
+         * @param linkMicId 新的第一画面的连麦Id
+         */
+        void setFirstScreenLinkMicId(String linkMicId);
+
+        /**
+         * 隐藏连麦列表中的讲师item，并根据isNeedSwitchToMain参数决定是否要把该item的view切换到主屏
+         *
+         * @param linkMicId          讲师的连麦id
+         * @param teacherPos         讲师item在当前连麦列表中的索引
+         * @param isNeedSwitchToMain 是否要切换到主屏
+         */
+        void onAdjustTeacherLocation(String linkMicId, int teacherPos, boolean isNeedSwitchToMain);
+
+        /**
+         * 切换PPT View和第一画面的位置
+         *
+         * @param toMainScreen true表示切换到主屏幕，false表示切回到悬浮窗
+         */
+        void onSwitchPPTViewLocation(boolean toMainScreen);
+
+        /**
+         * PPT是否被切换到连麦列表了
+         *
+         * @return true表示PPT在连麦列表，false表示PPT不在连麦列表
+         */
+        boolean isMediaShowInLinkMicList();
+
+        /**
+         * 获取PPTView在连麦列表中的位置index
+         *
+         * @return ppt在连麦列表中的位置
+         */
+        int getMediaViewIndexInLinkMicList();
+
+        /**
+         * 点击连麦列表[index]位置上的画面
+         *
+         * @param index 连麦列表中的位置
+         */
+        void performClickInLinkMicListItem(int index);
+
+        /**
+         * 更新所有整个连麦列表
+         */
+        void updateAllLinkMicList();
     }
 
     interface IPLVLinkMicPresenter {
@@ -183,14 +244,6 @@ public interface IPLVLinkMicContract {
          */
         String getLinkMicId();
 
-
-        /**
-         * 是否是参与者
-         *
-         * @return
-         */
-        boolean isParticipant();
-
         /**
          * 为特定的连麦ID的用户设置连麦渲染器
          *
@@ -210,6 +263,27 @@ public interface IPLVLinkMicContract {
          * @param isAudioLinkMic true表示是音频连麦，false表示是视频连麦
          */
         void setIsAudioLinkMic(boolean isAudioLinkMic);
+
+        /**
+         * 设置讲师否是打开连麦
+         *
+         * @param isTeacherOpenLinkMic true表示讲师打开连麦，false表示讲师关闭连麦
+         */
+        void setIsTeacherOpenLinkMic(boolean isTeacherOpenLinkMic);
+
+        /**
+         * 讲师是否打开连麦
+         *
+         * @return true表示讲师打开连麦，false表示讲师关闭连麦
+         */
+        boolean isTeacherOpenLinkMic();
+
+        /**
+         * 当前连麦的频道是否是纯视频频道类型并且其支持RTC
+         *
+         * @return true表示是纯视频频道类型并且其支持RTC，false表示是纯视频频道类型且不支持RTC或者是其他的频道类型
+         */
+        boolean isAloneChannelTypeSupportRTC();
     }
 }
 ```
@@ -239,32 +313,22 @@ Presenter的初始化中做了如下操作：
 ```java
 public PLVLinkMicPresenter(final IPLVLiveRoomDataManager liveRoomDataManager, @Nullable final IPLVLinkMicContract.IPLVLinkMicView view) {
     this.liveRoomDataManager = liveRoomDataManager;
-    //数据
-    String viewerId = liveRoomDataManager.getConfig().getUser().getViewerId();
-    isParticipant = liveRoomDataManager.getConfig().isParticipant();
-    PolyvLinkMicConfig.getInstance().init(viewerId, isParticipant);
-    //view
-    this.linkMicView = view;
-    //model
-    linkMicManager = PolyvLinkMicManagerFactory.createNewLinkMicManager();
-    myLinkMicId = linkMicManager.getLinkMicUid();
-    if (TextUtils.isEmpty(myLinkMicId)) {
-        if (linkMicView != null) {
-            linkMicView.onLinkMicError(-1, new Throwable("获取到空的linkMicId"));
+        //数据
+        String viewerId = liveRoomDataManager.getConfig().getUser().getViewerId();
+        PolyvLinkMicConfig.getInstance().init(viewerId, false);
+        //view
+        this.linkMicView = view;
+        //model
+        linkMicManager = PolyvLinkMicManagerFactory.createNewLinkMicManager();
+        myLinkMicId = linkMicManager.getLinkMicUid();
+        if (TextUtils.isEmpty(myLinkMicId)) {
+            if (linkMicView != null) {
+                linkMicView.onLinkMicError(-1, new Throwable("获取到空的linkMicId"));
+            }
+            return;
         }
-        return;
-    }
-    //socket发送器
-    PLVLinkMicMsgHandler.OnLinkMicSocketSender socketSender = new PLVLinkMicMsgHandler.OnLinkMicSocketSender() {
-        @Override
-        public void sendJoinSuccessMsg() {
-            linkMicManager.sendJoinSuccessMsg(liveRoomDataManager.getSessionId(), myLinkMicId);
-        }
-    };
-    //连麦socket事件监听
-    PLVLinkMicMsgHandler.OnLinkMicDataListener onLinkMicDataListener = new PolyvLinkMicSocketEventListener();
-    //构造连麦消息处理器
-    linkMicMsgHandler = new PLVLinkMicMsgHandler(myLinkMicId, isParticipant, socketSender, onLinkMicDataListener);
+        //构造连麦消息处理器
+        linkMicMsgHandler = new PLVLinkMicMsgHandler(myLinkMicId, onLinkMicDataListener);
 }
 ```
 
@@ -285,8 +349,18 @@ public PLVLinkMicPresenter(final IPLVLiveRoomDataManager liveRoomDataManager, @N
 监听并处理连麦socket消息：
 
 ```java
-//监听连麦消息
-PolyvSocketWrapper.getInstance().getSocketObserver().removeOnMessageListener(onMessageListener);
+//在PLVLinkMicMsgHandler构造函数中监听连麦消息
+public PLVLinkMicMsgHandler(String linkMicId, @NotNull OnLinkMicDataListener onLinkMicDataListener) {
+    this.linkMicId = linkMicId;
+    this.onLinkMicDataListener = onLinkMicDataListener;
+    PolyvSocketWrapper.getInstance().getSocketObserver().addOnMessageListener(onMessageListener,
+            PLVEventConstant.LinkMic.JOIN_REQUEST_EVENT,
+            PLVEventConstant.LinkMic.JOIN_RESPONSE_EVENT,
+            PLVEventConstant.LinkMic.JOIN_SUCCESS_EVENT,
+            PLVEventConstant.LinkMic.JOIN_LEAVE_EVENT,
+            PLVEventConstant.Class.SE_SWITCH_MESSAGE,
+            Socket.EVENT_MESSAGE);
+}
 
 //处理连麦消息
 private void processLinkMicSocketMessage(String message, String event) {
@@ -316,6 +390,12 @@ private void processLinkMicSocketMessage(String message, String event) {
             //客户端讲师设置相关权限。这里用于接收参与者上麦消息
         case PLVEventConstant.LinkMic.TEACHER_SET_PERMISSION:
             break;
+            //切换第一画面
+		case PLVEventConstant.Class.SE_SWITCH_MESSAGE:
+            break;
+        case PLVEventConstant.Class.SE_SWITCH_PPT_MESSAGE:
+            //PPT和主屏幕切换位置
+            break
     }
 }
 ```
@@ -370,6 +450,22 @@ public interface OnLinkMicDataListener {
      * @param isAudio true表示是音频连麦，false表示是视频连麦
      */
     void onUpdateLinkMicType(boolean isAudio);
+    /**
+     * 切换第一画面
+     *
+     * @param linkMicId 要切换到第一画面的ID
+     */
+    void onSwitchFirstScreen(String linkMicId);
+    /**
+     * 切换PPT View的位置
+     *
+     * @param toMainScreen true表示切换到主屏幕，false表示切回到悬浮窗
+     */
+    void onSwitchPPTViewLocation(boolean toMainScreen);
+    /**
+     * 讲师下课
+     */
+    void onFinishClass();
 }
 ```
 
@@ -563,4 +659,5 @@ void sendJoinLeaveMsg(String sessionId, String linkMicUid);
  */
 boolean sendMuteEventMsg(PLVLinkMicMedia linkMicMedia);
 ```
+
 

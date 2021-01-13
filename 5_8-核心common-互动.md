@@ -117,7 +117,7 @@ public void init() {
 
 #### 4.2 设置互动应用
 
-设置互动应用即将想要的互动应用添加进来。见方法：`setupInteractApp()'
+设置互动应用即将想要的互动应用添加进来。见方法：`setupInteractApp()`
 
 ```java
 //通用控制
