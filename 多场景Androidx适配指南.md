@@ -91,3 +91,8 @@ java.lang.IllegalStateException: Fragment already added: PolyvLiveInfoFragment{a
 
 更多可参考[官方support库与Androidx库对照表](https://developer.android.com/jetpack/androidx/migrate/artifact-mappings)
 
+### 3.3 可能遇到HttpDns库下载不下来的问题，课尝试升级版本：
+```
+api 'com.aliyun.ams:alicloud-android-httpdns:2.0.0'
+```
+
