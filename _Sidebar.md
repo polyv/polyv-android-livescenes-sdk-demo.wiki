@@ -24,7 +24,7 @@
 </details>
 
 <details open="open">
-<summary>核心common文档</summary>
+<summary>核心common</summary>
 
 * [[核心common 概述|5_1 核心common 概述]]
 * [[核心common 配置|5_2 核心common 配置]]
