@@ -1,6 +1,7 @@
 ### 云课堂
 * [[1 概述|Home]]
 * [[2 快速集成|2 快速集成]]
+
 <details>
 <summary>云课堂场景文档</summary>
 
@@ -12,7 +13,7 @@
 </details>
 
 <details>
-<summary>直播带货场景文档</summary>
+<summary>带货场景文档</summary>
 
 * [[4_1 带货场景（Activity）|4_1 带货场景（Activity）]]
 * [[4_2 带货场景 播放器|4_2 带货场景 播放器]]
@@ -23,7 +24,7 @@
 </details>
 
 <details>
-<summary>直播带货场景文档</summary>
+<summary>核心common文档</summary>
 
 * [[5_1 核心common 概述|5_1 核心common 概述]]
 * [[5_2 核心common 配置|5_2 核心common 配置]]
@@ -33,4 +34,6 @@
 * [[5_6 核心common PPT|5_6 核心common PPT]]
 * [[5_7 核心common 连麦|5_7 核心common 连麦]]
 * [[5_8 核心common 互动|5_8 核心common 互动]]
+</details>
+
 * [[多场景Androidx适配指南|多场景Androidx适配指南]]
