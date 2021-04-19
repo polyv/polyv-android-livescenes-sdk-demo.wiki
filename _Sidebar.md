@@ -1,6 +1,7 @@
 ### 多场景
-* [[概述|Home]]
-* [[快速集成|2 快速集成]]
+[[概述|Home]]
+
+[[快速集成|2 快速集成]]
 
 <details open="open">
 <summary>云课堂场景</summary>
@@ -36,4 +37,4 @@
 * [[核心common 互动|5_8 核心common 互动]]
 </details>
 
-* [[多场景Androidx适配指南|多场景Androidx适配指南]]
+[[多场景Androidx适配指南|多场景Androidx适配指南]]
