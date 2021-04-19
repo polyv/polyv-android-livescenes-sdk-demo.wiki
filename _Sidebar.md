@@ -2,7 +2,7 @@
 * [[1 概述|Home]]
 * [[2 快速集成|2 快速集成]]
 
-<details>
+<details open="open">
 <summary>云课堂场景文档</summary>
 
 * [[3_1 云课堂场景（Activity）|3_1 云课堂场景（Activity）]]
@@ -12,7 +12,7 @@
 * [[3_5 云课堂场景 聊天室|3_5 云课堂场景 聊天室]]
 </details>
 
-<details>
+<details open="open">
 <summary>带货场景文档</summary>
 
 * [[4_1 带货场景（Activity）|4_1 带货场景（Activity）]]
@@ -23,7 +23,7 @@
 * [[4_6 带货场景 互动|4_6 带货场景 互动]]
 </details>
 
-<details>
+<details open="open">
 <summary>核心common文档</summary>
 
 * [[5_1 核心common 概述|5_1 核心common 概述]]
