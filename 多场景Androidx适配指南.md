@@ -1,4 +1,6 @@
-目前多场景 SDK 尚未做 Androidx 适配处理，但是已经有兼容处理方案了。开发者可以按以下步骤执行。  
+## **自多场景v1.3.0开始，正式支持Androidx。切换到[Androidx](https://github.com/polyv/polyv-android-livescenes-sdk-demo/tree/androidx)分支，即可集成。**
+
+~~目前多场景 SDK 尚未做 Androidx 适配处理，但是已经有兼容处理方案了~~。旧版集成的开发者可以按以下步骤执行转化为androidx。  
 
 ## 1、AndroidStudio 自动转化
 
