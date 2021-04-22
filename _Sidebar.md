@@ -25,16 +25,28 @@
 </details>
 
 <details open="open">
+<summary>手机开播场景</summary>
+
+* [[手机开播场景（Activity）|5_1 手机开播场景（Activity）]]
+* [[手机开播场景 连麦推流|5_2 手机开播场景 连麦推流]]
+* [[手机开播场景 PPT&白板|5_3 手机开播场景 PPT&白板]]
+* [[手机开播场景 文档管理|5_4 手机开播场景 文档管理]]
+* [[手机开播场景 聊天室|5_5 手机开播场景 聊天室]]
+</details>
+
+<details open="open">
 <summary>核心common</summary>
 
-* [[核心common 概述|5_1 核心common 概述]]
-* [[核心common 配置|5_2 核心common 配置]]
-* [[核心common 数据|5_3 核心common 数据]]
-* [[核心common 播放器|5_4 核心common 播放器]]
-* [[核心common 聊天室|5_5 核心common 聊天室]]
-* [[核心common PPT|5_6 核心common PPT]]
-* [[核心common 连麦|5_7 核心common 连麦]]
-* [[核心common 互动|5_8 核心common 互动]]
+* [[核心common 概述|6_1 核心common 概述]]
+* [[核心common 配置|6_2 核心common 配置]]
+* [[核心common 数据|6_3 核心common 数据]]
+* [[核心common 播放器|6_4 核心common 播放器]]
+* [[核心common 聊天室|6_5 核心common 聊天室]]
+* [[核心common PPT|6_6 核心common PPT]]
+* [[核心common 连麦|6_7 核心common 连麦]]
+* [[核心common 互动|6_8 核心common 互动]]
+* [[核心common 开播|6_9 核心common 开播]]
+* [[核心common 文档|6_10 核心common 文档]]
 </details>
 
 [[多场景Androidx适配指南|多场景Androidx适配指南]]

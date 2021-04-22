@@ -43,8 +43,7 @@ public static PLVLaunchResult launchLive(@NonNull Activity activity,
                                          @NonNull String channelId,
                                          @NonNull String viewerId,
                                          @NonNull String viewerName,
-                                         @NonNull String viewerAvatar
-);
+                                         @NonNull String viewerAvatar);
 
 /**
  * 启动直播带货回放页

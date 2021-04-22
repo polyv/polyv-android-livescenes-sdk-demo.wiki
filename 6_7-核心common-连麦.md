@@ -660,4 +660,3 @@ void sendJoinLeaveMsg(String sessionId, String linkMicUid);
 boolean sendMuteEventMsg(PLVLinkMicMedia linkMicMedia);
 ```
 
-
