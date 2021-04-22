@@ -28,6 +28,8 @@
 ### 2 接口介绍
 
 ```java
+//1.3.0增加viewerAvatar参数
+
 /**
  * 启动直播页
  *
@@ -35,12 +37,15 @@
  * @param channelId  频道号
  * @param viewerId   观众ID
  * @param viewerName 观众昵称
+ * @param viewerAvatar  观众头像
  * @return true表示启动成功，false表示启动失败
  */
 public static boolean launchLive(@NonNull Activity activity,
                                  @NonNull String channelId,
                                  @NonNull String viewerId,
-                                 @NonNull String viewerName) ;
+                                 @NonNull String viewerName,
+                                 @NonNull String viewerAvatar
+) ;
 
 /**
  * 启动回放页面
@@ -50,6 +55,7 @@ public static boolean launchLive(@NonNull Activity activity,
  * @param vid           视频ID
  * @param viewerId      观众ID
  * @param viewerName    观众昵称
+ * @param viewerAvatar  观众头像
  * @param videoListType 回放视频类型，参考{@link PolyvPlaybackListType}
  * @return true表示启动成功，false表示启动失败
  */
@@ -58,6 +64,7 @@ public static boolean launchPlayback(@NonNull Activity activity,
                                      @NonNull String vid,
                                      @NonNull String viewerId,
                                      @NonNull String viewerName,
+                                     @NonNull String viewerAvatar,
                                      int videoListType);
 
 ```
