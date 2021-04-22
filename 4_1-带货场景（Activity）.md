@@ -27,19 +27,24 @@
 ### 2 接口介绍
 
 ```java
+//1.3.0增加viewerAvatar参数
+
 /**
  * 启动直播带货直播页
  *
- * @param activity   上下文Activity
- * @param channelId  频道号
- * @param viewerId   观众ID
- * @param viewerName 观众昵称
+ * @param activity     上下文Activity
+ * @param channelId    频道号
+ * @param viewerId     观众ID
+ * @param viewerName   观众昵称
+ * @param viewerAvatar 观众头像地址
  * @return PLVLaunchResult.isSuccess=true表示启动成功，PLVLaunchResult.isSuccess=false表示启动失败
  */
 public static PLVLaunchResult launchLive(@NonNull Activity activity,
                                          @NonNull String channelId,
                                          @NonNull String viewerId,
-                                         @NonNull String viewerName);
+                                         @NonNull String viewerName,
+                                         @NonNull String viewerAvatar
+);
 
 /**
  * 启动直播带货回放页
@@ -49,6 +54,7 @@ public static PLVLaunchResult launchLive(@NonNull Activity activity,
  * @param vid           视频ID
  * @param viewerId      观众ID
  * @param viewerName    观众昵称
+ * @param viewerAvatar  观众头像地址
  * @param videoListType 回放视频类型，参考{@link PolyvPlaybackListType}
  * @return PLVLaunchResult.isSuccess=true表示启动成功，PLVLaunchResult.isSuccess=false表示启动失败
  */
@@ -57,6 +63,7 @@ public static PLVLaunchResult launchPlayback(@NonNull Activity activity,
                                              @NonNull String vid,
                                              @NonNull String viewerId,
                                              @NonNull String viewerName,
+                                             @NonNull String viewerAvatar,
                                              int videoListType);
 
 ```
