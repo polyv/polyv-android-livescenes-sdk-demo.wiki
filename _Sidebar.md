@@ -49,4 +49,11 @@
 * [[核心common 文档|6_10 核心common 文档]]
 </details>
 
-[[多场景Androidx适配指南|多场景Androidx适配指南]]
+<details open="open">
+<summary>高级功能</summary>
+
+* [[多场景Androidx适配指南|多场景Androidx适配指南]]
+* [[连麦RTC模块剪裁|连麦RTC模块剪裁]]
+
+</details>
+
