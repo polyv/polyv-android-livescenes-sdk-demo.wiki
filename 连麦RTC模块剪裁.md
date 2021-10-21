@@ -1,3 +1,6 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
 - [1 什么是连麦RTC依赖剪裁](#1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%BF%9E%E9%BA%A6rtc%E4%BE%9D%E8%B5%96%E5%89%AA%E8%A3%81)
 - [2 为什么需要做连麦RTC依赖剪裁](#2-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%81%9A%E8%BF%9E%E9%BA%A6rtc%E4%BE%9D%E8%B5%96%E5%89%AA%E8%A3%81)
 - [3 使用方式](#3-%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F)
@@ -6,6 +9,8 @@
 - [4 FAQ](#4-faq)
   - [4.1 是否需要对 Demo层代码（开源代码部分）作改动？](#41-%E6%98%AF%E5%90%A6%E9%9C%80%E8%A6%81%E5%AF%B9-demo%E5%B1%82%E4%BB%A3%E7%A0%81%E5%BC%80%E6%BA%90%E4%BB%A3%E7%A0%81%E9%83%A8%E5%88%86%E4%BD%9C%E6%94%B9%E5%8A%A8)
   - [4.2 Demo层代码的连麦相关代码文件，是否可以删除？](#42-demo%E5%B1%82%E4%BB%A3%E7%A0%81%E7%9A%84%E8%BF%9E%E9%BA%A6%E7%9B%B8%E5%85%B3%E4%BB%A3%E7%A0%81%E6%96%87%E4%BB%B6%E6%98%AF%E5%90%A6%E5%8F%AF%E4%BB%A5%E5%88%A0%E9%99%A4)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ### 1 什么是连麦RTC依赖剪裁
 

@@ -1,10 +1,11 @@
 ## **自多场景v1.3.0开始，正式支持Androidx。切换到[Androidx](https://github.com/polyv/polyv-android-livescenes-sdk-demo/tree/androidx)分支，即可集成。**
 
-~~目前多场景 SDK 尚未做 Androidx 适配处理，但是已经有兼容处理方案了~~。旧版集成的开发者可以按以下步骤执行转化为androidx。  
+旧版集成的开发者可以按以下步骤执行转化为androidx。
 
 ## 1、AndroidStudio 自动转化
 
-1. 在 AndroidStudio 打开从 Github 下载的多场景 Demo，将项目级别的 build.gradle 文件中的`compileSdkVersion`设置为 28。因为AndroidStudio的自动转化最低要求版本28。
+1. 在 AndroidStudio 打开从 Github 下载的多场景 Demo，将项目级别的 build.gradle 文件中的`compileSdkVersion`设置为
+   28。因为AndroidStudio的自动转化最低要求版本28。
     - 另外需要注意：API28开始限制了明文流量网络请求，需要在AndroidManifest打开
 
 ```groovy
@@ -17,10 +18,10 @@ ext {
 }
 ```
 
-
 2. 修改Android Gradle Plugin版本至**3.3.0**或以上。如果原项目已经是3.3.0或以上版本则不需要执行此操作。  
-`File` -> `Project Structure` -> `Project` -> `Android Gradle Plugin Version`修改为3.3.0或以上。  
-3. 依次打开 `Refactor` -> `Migrate to Androidx`，AndroidStudio 会自动帮你转化为 Androidx 的工程。扫描之后会弹出 Refactoring Preview，点击 Do Refactor 就会开始自动转化。
+   `File` -> `Project Structure` -> `Project` -> `Android Gradle Plugin Version`修改为3.3.0或以上。
+3. 依次打开 `Refactor` -> `Migrate to Androidx`，AndroidStudio 会自动帮你转化为 Androidx 的工程。扫描之后会弹出 Refactoring Preview，点击 Do
+   Refactor 就会开始自动转化。
 
 ## 2、修改依赖
 
@@ -62,18 +63,15 @@ dependencies {
 
 修改完成后编译运行即可。
 
-
-
 ## 3、可能出现的问题
 
 一般情况下以上两步已经可以将demo转为Androidx的工程，正常运行到手机上了，只需要按照集成文档指引即可集成到项目中。但是由于AndroidStudio版本差异，导致可能转化过程中出现一下异常情况。以下为收集到的高频次异常。
 
 ### 3.1 Program type already present: androidx.annotation.AnyRes
 
-
 如果出现这个报错，注意检查当前的Android Gradle Plugin版本是否3.3.0及以上。Demo默认使用的AGP为3.2.0，会出现support包和androidx包注解冲突的情况。  
-修改AGP到3.3.0，File -> Project Structure -> Project -> Android Gradle Plugin Version 改为3.3.0 或以上。尝试重新Build，如果仍报错可以重新执行上面的Migrate to Androidx再试一遍。  
-
+修改AGP到3.3.0，File -> Project Structure -> Project -> Android Gradle Plugin Version 改为3.3.0
+或以上。尝试重新Build，如果仍报错可以重新执行上面的Migrate to Androidx再试一遍。
 
 ### 3.2 Android 5.x 进入直播间崩溃，其他版本正常
 
